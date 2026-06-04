@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+vars:
+  GREETING: Hello, world!
+
+tasks:
+  default:
+    desc: Print a greeting message
+    cmds:
+      - echo "{{.GREETING}}"
+    silent: true
+
+  init:
+    desc: Initialize platform
+    cmds:
+      - ./scripts/init/00-check-dependencies.sh
+      - ./scripts/init/01-create-local-cluster.sh
+      - ./scripts/init/02-create-namespaces.sh
+      - ./scripts/init/03-install-grafana.sh
+      - ./scripts/init/04-install-prometheus.sh
