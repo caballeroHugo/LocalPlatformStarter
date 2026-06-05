@@ -24,6 +24,7 @@ tasks:
   destroy:
     desc: Destroy local platform
     cmds:
+      - ./scripts/destroy/00-check-dependencies.sh
       - ./scripts/destroy/01-destroy-prometheus.sh
       - ./scripts/destroy/02-destroy-grafana.sh
       - ./scripts/destroy/03-destroy-namespaces.sh
