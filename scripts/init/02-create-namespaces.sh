@@ -2,10 +2,31 @@
 
 set -euo pipefail
 
-if kubectl get namespace | grep "monitoring" >/dev/null; then
-  echo "Monitoring namespace already created. Skipping..."
+TARGET_CONTEXT="k3d-local-cluster"
+NAMESPACE="monitoring"
+
+CURRENT_CONTEXT=$(kubectl config current-context)
+
+if [ "$CURRENT_CONTEXT" != "$TARGET_CONTEXT" ]; then
+  echo "Current context is '$CURRENT_CONTEXT'. Switching to '$TARGET_CONTEXT'..."
+
+  if kubectl config get-contexts -o name | grep -qx "$TARGET_CONTEXT"; then
+    kubectl config use-context "$TARGET_CONTEXT" >/dev/null
+    echo "Switched to context '$TARGET_CONTEXT'."
+  else
+    echo "Error: Kubernetes context '$TARGET_CONTEXT' does not exist."
+    echo "Available contexts:"
+    kubectl config get-contexts -o name
+    exit 1
+  fi
 else
-  echo "Creating monitoring namespace..."
-  kubectl create namespace monitoring >/dev/null
-  echo "Monitoring namespace created."
+  echo "Already using context '$TARGET_CONTEXT'."
+fi
+
+if kubectl get namespace "$NAMESPACE" >/dev/null 2>&1; then
+  echo "Namespace '$NAMESPACE' already created. Skipping..."
+else
+  echo "Creating namespace '$NAMESPACE'..."
+  kubectl create namespace "$NAMESPACE" >/dev/null
+  echo "Namespace '$NAMESPACE' created."
 fi
