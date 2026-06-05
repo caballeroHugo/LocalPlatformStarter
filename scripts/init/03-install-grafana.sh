@@ -6,7 +6,7 @@ RELEASE_NAME="grafana"
 NAMESPACE="monitoring"
 HELM_REPO_NAME="grafana-community"
 HELM_REPO_URL="https://grafana-community.github.io/helm-charts"
-VALUES_FILE="grafana/helm/values.yaml"
+VALUES_FILE="k3d/grafana/helm/values.yaml"
 HOST_ENTRY="127.0.0.1 grafana.local"
 
 if helm repo list | grep -q "^${HELM_REPO_NAME}"; then

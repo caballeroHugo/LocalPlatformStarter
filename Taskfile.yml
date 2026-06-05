@@ -13,10 +13,18 @@ tasks:
     silent: true
 
   init:
-    desc: Initialize platform
+    desc: Initialize local platform
     cmds:
       - ./scripts/init/00-check-dependencies.sh
       - ./scripts/init/01-create-local-cluster.sh
       - ./scripts/init/02-create-namespaces.sh
       - ./scripts/init/03-install-grafana.sh
       - ./scripts/init/04-install-prometheus.sh
+
+  destroy:
+    desc: Destroy local platform
+    cmds:
+      - ./scripts/destroy/01-destroy-prometheus.sh
+      - ./scripts/destroy/02-destroy-grafana.sh
+      - ./scripts/destroy/03-destroy-namespaces.sh
+      - ./scripts/destroy/04-destroy-local-cluster.sh
