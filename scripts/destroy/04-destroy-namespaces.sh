@@ -9,3 +9,11 @@ if kubectl get namespace | grep "monitoring" >/dev/null; then
 else
   echo "Monitoring namespace absent. Skipping..."
 fi
+
+if kubectl get namespace | grep "harbor" >/dev/null; then
+  echo "Harbor namespace present. Destroying..."
+  kubectl delete namespace harbor >/dev/null
+  echo "Harbor namespace destroyed."
+else
+  echo "Harbor namespace absent. Skipping..."
+fi

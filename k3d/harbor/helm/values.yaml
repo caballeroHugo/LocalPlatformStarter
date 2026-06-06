@@ -1,0 +1,19 @@
+expose:
+  type: ingress
+  tls:
+    enabled: false
+  ingress:
+    hosts:
+      core: harbor.local
+    annotations:
+      ingress.kubernetes.io/proxy-body-size: "0"
+      nginx.ingress.kubernetes.io/proxy-body-size: "0"
+
+externalURL: http://harbor.local
+
+harborAdminPassword: "Harbor12345"
+
+secretKey: "0123456789abcdef"
+
+persistence:
+  enabled: true
