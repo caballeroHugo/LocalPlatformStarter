@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-RELEASE_NAME="prometheus"
+RELEASE_NAME="kube-prometheus-stack"
 NAMESPACE="monitoring"
 HELM_REPO_NAME="prometheus-community"
 
@@ -28,6 +28,22 @@ if grep -q "prometheus.local" /etc/hosts >/dev/null; then
   echo "prometheus.local destroyed from /etc/hosts."
 else
   echo "prometheus.local is not present in /etc/hosts. Skipping..."
+fi
+
+if grep -q "alertmanager.local" /etc/hosts >/dev/null; then
+  echo "alertmanager.local present in /etc/hosts. Destroying..."
+  sudo sed -i '' '/alertmanager\.local/d' /etc/hosts >/dev/null
+  echo "alertmanager.local destroyed from /etc/hosts."
+else
+  echo "alertmanager.local is not present in /etc/hosts. Skipping..."
+fi
+
+if grep -q "grafana.local" /etc/hosts >/dev/null; then
+  echo "grafana.local present in /etc/hosts. Destroying..."
+  sudo sed -i '' '/grafana\.local/d' /etc/hosts >/dev/null
+  echo "grafana.local destroyed from /etc/hosts."
+else
+  echo "grafana.local is not present in /etc/hosts. Skipping..."
 fi
 
 echo "Prometheus successfully destroyed."

@@ -18,9 +18,8 @@ tasks:
       - ./scripts/init/00-check-dependencies.sh
       - ./scripts/init/01-create-local-cluster.sh
       - ./scripts/init/02-create-namespaces.sh
-      - ./scripts/init/03-install-grafana.sh
-      - ./scripts/init/04-install-prometheus.sh
-      - ./scripts/init/05-install-harbor.sh
+      - ./scripts/init/03-install-prometheus.sh
+      - ./scripts/init/04-install-harbor.sh
 
   destroy:
     desc: Destroy local platform
@@ -28,6 +27,5 @@ tasks:
       - ./scripts/destroy/00-check-dependencies.sh
       - ./scripts/destroy/01-destroy-harbor.sh
       - ./scripts/destroy/02-destroy-prometheus.sh
-      - ./scripts/destroy/03-destroy-grafana.sh
-      - ./scripts/destroy/04-destroy-namespaces.sh
-      - ./scripts/destroy/05-destroy-local-cluster.sh
+      - ./scripts/destroy/03-destroy-namespaces.sh
+      - ./scripts/destroy/04-destroy-local-cluster.sh

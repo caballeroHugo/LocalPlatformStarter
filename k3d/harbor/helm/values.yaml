@@ -17,3 +17,11 @@ secretKey: "0123456789abcdef"
 
 persistence:
   enabled: true
+
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    interval: 30s
+    additionalLabels:
+      release: kube-prometheus-stack
